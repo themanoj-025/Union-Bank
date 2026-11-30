@@ -256,7 +256,13 @@ jobs:
       - name: Run mutation testing
         run: |
           set -o pipefail
-          mutmut run --paths-to-mutate src/unionbank/application/ --tests-dir tests/ --runner "python -m pytest tests/ -x --tb=short" 2>&1 | tail -30
+          # Mutating the whole application layer runs the full suite per
+          # mutant and exceeds the job timeout. Keep a focused, covered module.
+          mutmut run \
+            --paths-to-mutate src/unionbank/application/auth_service.py \
+            --tests-dir tests/ \
+            --runner "python -m pytest tests/test_services.py -x --tb=short -q" \
+            2>&1 | tail -30
         env:
           UNION_BANK_TESTING: "1"
           JWT_SECRET: "ci-test-secret"
