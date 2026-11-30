@@ -143,7 +143,6 @@ jobs:
       - name: Lint frontend
         working-directory: frontend
         run: npm run lint
-        continue-on-error: true
 
       - name: Build frontend
         working-directory: frontend
@@ -254,10 +253,10 @@ jobs:
           pip install -r requirements.txt
           pip install mutmut
 
-      - name: Run mutation testing (non-blocking report)
+      - name: Run mutation testing
         run: |
-          mutmut run --paths-to-mutate src/unionbank/application/ --tests-dir tests/ --runner "python -m pytest tests/ -x --tb=short" 2>&1 | tail -30 || true
-        continue-on-error: true
+          set -o pipefail
+          mutmut run --paths-to-mutate src/unionbank/application/ --tests-dir tests/ --runner "python -m pytest tests/ -x --tb=short" 2>&1 | tail -30
         env:
           UNION_BANK_TESTING: "1"
           JWT_SECRET: "ci-test-secret"
@@ -349,7 +348,7 @@ jobs:
       - name: Wait for API to be ready
         run: |
           echo "Waiting for API to be ready..."
-          timeout 30 sh -c 'until curl -s http://localhost:8000/api/health | grep -q "healthy"; do sleep 2; done' || echo "API health check timed out"
+          timeout 30 sh -c 'until curl -s http://localhost:8000/api/health | grep -q "healthy"; do sleep 2; done'
 
       - name: Run tests in Docker
         run: |
