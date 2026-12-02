@@ -9,6 +9,7 @@ name: "Scheduled maintenance"
 permissions:
   contents: read
 on:
+  pull_request:
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
@@ -16,6 +17,7 @@ on:
 jobs:
   pip-audit:
     timeout-minutes: 15
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -30,7 +32,6 @@ jobs:
 
       - name: Audit dependencies for vulnerabilities
         run: pip-audit -r requirements.txt --desc on
-        continue-on-error: true
 
   dependency-review:
     timeout-minutes: 15
