@@ -22,7 +22,7 @@ pybreaker==1.4.1  # circuit breaker used by application/services.py (was only in
 redis==8.2.0
 slowapi==0.1.10
 SQLAlchemy==2.1.9
-uvicorn==0.53.0
+uvicorn==0.55.0
 
 # Pyproject-matched dependencies
 pydantic==2.14.4
