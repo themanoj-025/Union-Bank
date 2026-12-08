@@ -38,6 +38,6 @@
     "vitest": "^5.1.2",
     "@storybook/react-vite": "^11.0.2",
     "@storybook/react": "^10.6.3",
-    "storybook": "^10.6.9"
+    "storybook": "^11.0.2"
   }
 }
