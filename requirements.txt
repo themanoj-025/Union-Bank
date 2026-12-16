@@ -21,7 +21,7 @@ pyotp==2.12.5
 pybreaker==1.4.1  # circuit breaker used by application/services.py (was only in pyproject)
 redis==8.2.0
 slowapi==0.1.10
-SQLAlchemy==2.1.9
+SQLAlchemy==2.1.10
 uvicorn==0.56.0
 
 # Pyproject-matched dependencies
