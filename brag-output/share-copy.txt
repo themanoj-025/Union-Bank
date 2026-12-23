@@ -1,0 +1,3 @@
+Union Bank Management System: A concurrent-safe banking core API and multi-interface management platform built with atomic financial transactions, defense-in-depth authentication (
+
+https://github.com/themanoj-025/UNION-BANK-
