@@ -1,6 +1,13 @@
 # Union Bank Management System
 
 <p align="center">
+  <a href="./brag-output/brag-readme.mp4">
+    <img src="./brag-output/teaser.gif" alt="Union Bank Management System launch video preview" width="100%" />
+  </a>
+</p>
+
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
     <img src="assets/logo.svg" width="280" alt="Union Bank Management System logo — blue bank tile and wordmark">
