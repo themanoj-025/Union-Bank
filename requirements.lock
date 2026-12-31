@@ -113,9 +113,9 @@ protobuf==7.36.2
     # via
     #   googleapis-common-protos
     #   opentelemetry-proto
-psycopg==3.3.10
+psycopg==3.3.11
     # via -r requirements.txt
-psycopg-binary==3.3.10
+psycopg-binary==3.3.11
     # via psycopg
 psycopg2-binary==2.9.13
     # via -r requirements.txt
