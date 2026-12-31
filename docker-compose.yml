@@ -63,7 +63,7 @@ services:
       - "5432:5432"
     environment:
       POSTGRES_USER: unionbank
-      POSTGRES_PASSWORD: unionbank
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-unionbank}
       POSTGRES_DB: unionbank
     volumes:
       - postgres_data:/var/lib/postgresql/data
