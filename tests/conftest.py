@@ -69,15 +69,6 @@ def _clean_postgres_db() -> None:
         try:
             with engine.connect() as conn:
                 conn = conn.execution_options(isolation_level="AUTOCOMMIT")
-                with contextlib.suppress(Exception):
-                    conn.execute(
-                        text(
-                            "SELECT pg_terminate_backend(pid) "
-                            "FROM pg_stat_activity "
-                            "WHERE pid <> pg_backend_pid() "
-                            "  AND datname = current_database();"
-                        )
-                    )
                 conn.execute(text("SET lock_timeout = '3s';"))
                 table_names = [f'"{table.name}"' for table in ModelBase.metadata.sorted_tables]
                 if table_names:
