@@ -1,6 +1,13 @@
 # Union Bank Management System
 
 <p align="center">
+  <a href="./brag-output/brag-readme.mp4">
+    <img src="./brag-output/teaser.gif" alt="Union Bank Management System launch video preview" width="100%" />
+  </a>
+</p>
+
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
     <img src="assets/logo.svg" width="280" alt="Union Bank Management System logo — blue bank tile and wordmark">
@@ -19,9 +26,6 @@
 > A concurrent-safe banking core API and multi-interface management platform built with atomic financial transactions, defense-in-depth authentication (JWT + TOTP 2FA + CSRF), async SQLAlchemy over SQLite and PostgreSQL, Prometheus observability, and a 733-test automated validation suite.
 
 **Status:** Prototype portfolio project. Built to demonstrate senior backend engineering and concurrent financial system design; not intended for production banking operations without an independent security audit.
-
-<!-- TODO[L2-01]: Add Grafana observability dashboard screenshot to docs/assets/screenshots/grafana.png (owner: Maintainer) -->
-
 <p align="center">
   <a href="#what-this-demonstrates">What This Demonstrates</a> •
   <a href="#architecture">Architecture</a> •
