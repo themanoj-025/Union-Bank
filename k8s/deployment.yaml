@@ -39,6 +39,12 @@ spec:
         - name: api
           image: union-bank/api:latest
           imagePullPolicy: Always
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           ports:
             - containerPort: 8000
               protocol: TCP
